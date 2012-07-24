@@ -1,6 +1,6 @@
 Options
 -------
-* **collapsibleGroups** *(boolean)* *(default: true)* : tells whether the option groups can be collapsed or not
+* **collapsibleGroups** *(boolean)* *(default: `true`)* : tells whether the option groups can be collapsed or not
 
         // initialize option
         $(selector).multiselect({ collapsibleGroups: false });
@@ -20,7 +20,7 @@ Options
         // set option after initialization (no refresh required)
         $(selector).multiselect('option', 'locale', 'fr');
 
-* **moveEffect** (string)* *(default: `null`)* : animate item selection using the specified jQuery UI [Effect](http://jqueryui.com/docs/effect/). Possible values include `blind`, `bounce`, `clip`, `drop`, `explode`, `fold`, `highlight`, `puff`, `pulsate`, `shake`, and `slide`.
+* **moveEffect** *(string)* *(default: `null`)* : animate item selection using the specified jQuery UI [Effect](http://jqueryui.com/docs/effect/). Possible values include `blind`, `bounce`, `clip`, `drop`, `explode`, `fold`, `highlight`, `puff`, `pulsate`, `shake`, and `slide`.
 
         // initialize option
         $(selector).multiselect({ moveEffect: 'pulsate' });
