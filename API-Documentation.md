@@ -43,7 +43,7 @@ Options
         // set option after initialization (require refresh)
         $(selector).multiselect('option', 'collapsibleGroups', false).multiselect('refresh');
 
-* **sortMethod** *(string|function)* *(default: `standard`)* : Tells how option items should be sorted. Set `null` for unsorted (will be displayed as in the original element); 'standard' or 'natural' for the build-in sort functions (sort items as strings); a sort function for custom sort, where the function will receive three arguments and the third being a boolean value indicating if the first two are group (true) or item (false) names, and the returned value should be a numeric value indicating if the first argument is greater (> 0), equal (= 0) or less (< 0) than the second argument.
+* **sortMethod** *(string|function)* *(default: `standard`)* : Tells how option items should be sorted. Set `null` for unsorted (will be displayed as in the original element); `standard` or `natural` for the build-in sort functions (sort items as strings); a sort function for custom sort, where the function will receive three arguments and the third being a boolean value indicating if the first two are group (true) or item (false) names, and the returned value should be a numeric value indicating if the first argument is greater (> 0), equal (= 0) or less (< 0) than the second argument.
 
         // sort option groups asc and items desc
         var _customSort = function(a, b, g) {
