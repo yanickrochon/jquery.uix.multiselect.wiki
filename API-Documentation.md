@@ -1,14 +1,38 @@
+##Disclaimer
+> All options are currently implemented at initialization stage only, meaning that setting an option after the widget has been initialized does not guarantee that the new value will be applied! This notice will be removed when all options will be fully implemented under satisfactory circonstances!
+
+
 Options
 -------
-* **collapsibleGroups** *(boolean)* *(default: `true`)* : tells whether the option groups can be collapsed or not
+* **collapsableGroups** *(boolean)* *(default: `true`)* : tells whether the option groups can be collapsed or not
 
         // initialize option
-        $(selector).multiselect({ collapsibleGroups: false });
+        $(selector).multiselect({ collapsableGroups: false });
 
         // get option value
-        var collapsibleGroups = $(selector).multiselect('option', 'collapsibleGroups');
+        var collapsibleGroups = $(selector).multiselect('option', 'collapsableGroups');
         // set option after initialization (require refresh)
-        $(selector).multiselect('option', 'collapsibleGroups', false).multiselect('refresh');
+        $(selector).multiselect('option', 'collapsableGroups', false).multiselect('refresh');
+
+* **defaultGroupName** *(string)* *(default: '')* : The name of the default group to display. Any option not inside an `OPTGROUP` element will be assigned to the default group. If `showDefaultGroupHeader` is set to `true`, then this setting will define the name of this group.
+
+        // initialize option
+        $(selector).multiselect({ defaultGroupName: 'Default' });
+
+        // get option value
+        var collapsibleGroups = $(selector).multiselect('option', 'defaultGroupName');
+        // set option after initialization (require refresh)
+        $(selector).multiselect('option', 'defaultGroupName', 'Default').multiselect('refresh');
+
+* **filterSelected** *(boolean)* *(default: false)* : when using the search feature, will the selected elements also be filtered with the search query (`true`), or not (`false`) ?
+
+        // initialize option
+        $(selector).multiselect({ filterSelected: true });
+
+        // get option value
+        var collapsibleGroups = $(selector).multiselect('option', 'filterSelected');
+        // set option after initialization
+        $(selector).multiselect('option', 'filterSelected', true);
 
 * **locale** *(string)* *(default: `auto`)* : any valid locale, `auto`, or en empty string for default built-in strings if no locale is included. The `auto` value will try to locate the user's or browser's locale. If the locale is not found, the default build-in strings will be used.
 
@@ -33,6 +57,11 @@ Options
 * **moveEffectOptions** *(object)* *(default: `{}`)* : the effect [options](http://jqueryui.com/docs/effect/#option-options) value
 * **moveEffectSpeed** *(string|int)* *(default: `null`)* : string (`slow`, `fast`) or number in millisecond (ignored if **moveEffect** is `show`)
 * **optionRenderer** *(function)* *(default: false)* : a function that will return the item element to be rendered in the list. The function will receive the `<OPTION>` element jQuery object and the option group name (if any) and should return a jQuery object of a DOM element.
+
+* **showDefaultGroupHeader** *(boolean)* *(default: false)* : if set to `true`, will show the default group for options that are not inside a `OPTGROUP` element.
+
+* **showEmptyGroups** *(boolean)* *(default: false)* : if set to `true`, empty groups will be displayed. Otherwise, all empty groups will be hidden.
+
 * **splitRatio** *(float)* *(default: 0.55)* : % of the left list's width of the widget total width
 
         // initialize option
@@ -42,6 +71,16 @@ Options
         var collapsibleGroups = $(selector).multiselect('option', 'collapsibleGroups');
         // set option after initialization (require refresh)
         $(selector).multiselect('option', 'collapsibleGroups', false).multiselect('refresh');
+
+* **sortable** *(boolean)* *(default: false)* : Set if the user can reorder the selected options and groups.
+
+        // initialize option
+        $(selector).multiselect({ sortable: true });
+
+        // get option value
+        var collapsibleGroups = $(selector).multiselect('option', 'sortable');
+        // set option after initialization (require refresh)
+        $(selector).multiselect('option', 'sortable', true).multiselect('refresh');
 
 * **sortMethod** *(string|function)* *(default: `standard`)* : Tells how option items should be sorted. Set `null` for unsorted (will be displayed as in the original element); `standard` or `natural` for the build-in sort functions (sort items as strings); a sort function for custom sort, where the function will receive three arguments and the third being a boolean value indicating if the first two are group (true) or item (false) names, and the returned value should be a numeric value indicating if the first argument is greater (> 0), equal (= 0) or less (< 0) than the second argument.
 
