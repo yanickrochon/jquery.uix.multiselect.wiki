@@ -135,4 +135,5 @@ Events
 
         $(selector).bind('multiselectSearch', function(evt, ui) {
             // ui.text: {string|null} the search query, can be modified to change the search query
+            // evt.preventDefault();   to cancel the search at this time
         });
