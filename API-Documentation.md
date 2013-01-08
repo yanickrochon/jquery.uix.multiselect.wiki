@@ -126,13 +126,13 @@ Events
 
 * **multiselectChange** : Event triggered after the selection has changed. The function will receive the usual `event` object, and a second argument, the `ui` object (ie. `function(evt, ui)`).
 
-        {
-            optionElements: [JavaScript array of OPTION elements],
-            selected: {true|false} if the optionsElements were just selected or not
-        }
+        $(selector).bind('multiselectChange', function(evt, ui) {
+            // ui.optionElements: [JavaScript array of OPTION elements],
+            // ui.selected: {true|false} if the optionsElements were just selected or not
+        });
 
-* **multiselectChange** : Event triggered before the search filter is executed. This event make it possible to modify the search query without affecting the user text input field value. The function will receive the usual `event` object, and a second argument, the `ui` object (ie. `function(evt, ui)`).
+* **multiselectSearch** : Event triggered before the search filter is executed. This event make it possible to modify the search query without affecting the user text input field value. The function will receive the usual `event` object, and a second argument, the `ui` object (ie. `function(evt, ui)`).
 
-        {
-            text: {string|null} the search query, can be modified to change the search query
-        }
+        $(selector).bind('multiselectSearch', function(evt, ui) {
+            // ui.text: {string|null} the search query, can be modified to change the search query
+        });
