@@ -111,7 +111,7 @@ Methods
         // search for 'foo'
         $(selector).multiselect('search', 'foo');
         // search for 'foo' but do not trigger events
-        $(selector).multiselect('refresh', {text: 'foo', silent:true});
+        $(selector).multiselect('search', {text: 'foo', silent:true});
         // search for 'foo' but do not toggle input field if hidden
         $(selector).multiselect('search', {text: 'foo', toggleHidden:false});
 
