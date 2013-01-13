@@ -58,6 +58,10 @@ Options
 * **moveEffectSpeed** *(string|int)* *(default: `null`)* : string (`slow`, `fast`) or number in millisecond (ignored if **moveEffect** is `show`)
 * **optionRenderer** *(function)* *(default: false)* : a function that will return the item element to be rendered in the list. The function will receive the `<OPTION>` element jQuery object and the option group name (if any) and should return a jQuery object of a DOM element.
 
+* **rtl** *(boolean)* *(default: false)* : tells if the selected items are unto the left *(false)* or the right *(true)*.
+
+* **searchField** *(boolean|string)* *(default: `'toggle'`)* : Define the behaviour of the search functionality. Set to `true` to force the field always visible, set to `false` to disable the search feature (any call to the `search` method will be ignored), or set `'toggle'` to toggle the search field on and off (any call to the `search` method should render the search field visible).
+
 * **showDefaultGroupHeader** *(boolean)* *(default: false)* : if set to `true`, will show the default group for options that are not inside a `OPTGROUP` element.
 
 * **showEmptyGroups** *(boolean)* *(default: false)* : if set to `true`, empty groups will be displayed. Otherwise, all empty groups will be hidden.
