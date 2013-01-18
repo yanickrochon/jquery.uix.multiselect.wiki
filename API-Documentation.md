@@ -4,6 +4,16 @@
 
 Options
 -------
+* **availableListPosition** *(string)* *(default: `"right"`)* : set where the available list should be positioned in the widget. For `left` and `right`, the list layout will be horizontal. For `top` and `bottom`, the list layout will be vertical.
+
+        // initialize option
+        $(selector).multiselect({ availableListPosition: 'left' });
+
+        // get option value
+        var collapsibleGroups = $(selector).multiselect('option', 'availableListPosition');
+        // set option after initialization (require refresh)
+        $(selector).multiselect('option', 'availableListPosition', 'left').multiselect('refresh');
+
 * **collapsableGroups** *(boolean)* *(default: `true`)* : tells whether the option groups can be collapsed or not
 
         // initialize option
@@ -14,7 +24,7 @@ Options
         // set option after initialization (require refresh)
         $(selector).multiselect('option', 'collapsableGroups', false).multiselect('refresh');
 
-* **defaultGroupName** *(string)* *(default: '')* : The name of the default group to display. Any option not inside an `OPTGROUP` element will be assigned to the default group. If `showDefaultGroupHeader` is set to `true`, then this setting will define the name of this group.
+* **defaultGroupName** *(string)* *(default: `""`)* : The name of the default group to display. Any option not inside an `OPTGROUP` element will be assigned to the default group. If `showDefaultGroupHeader` is set to `true`, then this setting will define the name of this group.
 
         // initialize option
         $(selector).multiselect({ defaultGroupName: 'Default' });
@@ -34,7 +44,7 @@ Options
         // set option after initialization
         $(selector).multiselect('option', 'filterSelected', true);
 
-* **locale** *(string)* *(default: `auto`)* : any valid locale, `auto`, or en empty string for default built-in strings if no locale is included. The `auto` value will try to locate the user's or browser's locale. If the locale is not found, the default build-in strings will be used.
+* **locale** *(string)* *(default: `"auto"`)* : any valid locale, `auto`, or en empty string for default built-in strings if no locale is included. The `auto` value will try to locate the user's or browser's locale. If the locale is not found, the default build-in strings will be used.
 
         // initialize option
         $(selector).multiselect({ locale: 'fr' });
@@ -58,9 +68,11 @@ Options
 * **moveEffectSpeed** *(string|int)* *(default: `null`)* : string (`slow`, `fast`) or number in millisecond (ignored if **moveEffect** is `show`)
 * **optionRenderer** *(function)* *(default: false)* : a function that will return the item element to be rendered in the list. The function will receive the `<OPTION>` element jQuery object and the option group name (if any) and should return a jQuery object of a DOM element.
 
-* **rtl** *(boolean)* *(default: false)* : tells if the selected items are unto the left *(false)* or the right *(true)*.
+* **rtl** *(boolean)* *(default: `false`)* : tells if the selected items are unto the left *(false)* or the right *(true)*.
 
-* **searchField** *(boolean|string)* *(default: `'toggle'`)* : Define the behaviour of the search functionality. Set to `true` to force the field always visible, set to `false` to disable the search feature (any call to the `search` method will be ignored), or set `'toggle'` to toggle the search field on and off (any call to the `search` method should render the search field visible).
+* **searchField** *(boolean|string)* *(default: `"toggle"`)* : Define the behaviour of the search functionality. Set to `true` to force the field always visible, set to `false` to disable the search feature (any call to the `search` method will be ignored), or set `'toggle'` to toggle the search field on and off (any call to the `search` method should render the search field visible).
+
+* **searchHeader** *(string)* *(default: `"available"`)* : specify the list header that will receive the search field. For example, if you set the `availableListPosition` to `"bottom"`, the search field will toggle in the middle of the widget. Unless you specify `searchHeader` to `"selected"`, in which case the search field will be located at the top. You may also set `filterSelected` to `true` for even better results.
 
 * **showDefaultGroupHeader** *(boolean)* *(default: false)* : if set to `true`, will show the default group for options that are not inside a `OPTGROUP` element.
 
@@ -86,7 +98,7 @@ Options
         // set option after initialization (require refresh)
         $(selector).multiselect('option', 'sortable', true).multiselect('refresh');
 
-* **sortMethod** *(string|function)* *(default: `standard`)* : Tells how option items should be sorted. Set `null` for unsorted (will be displayed as in the original element); `standard` or `natural` for the build-in sort functions (sort items as strings); a sort function for custom sort, where the function will receive three arguments and the third being a boolean value indicating if the first two are group (true) or item (false) names, and the returned value should be a numeric value indicating if the first argument is greater (> 0), equal (= 0) or less (< 0) than the second argument.
+* **sortMethod** *(string|function)* *(default: `"standard"`)* : Tells how option items should be sorted. Set `null` for unsorted (will be displayed as in the original element); `standard` or `natural` for the build-in sort functions (sort items as strings); a sort function for custom sort, where the function will receive three arguments and the third being a boolean value indicating if the first two are group (true) or item (false) names, and the returned value should be a numeric value indicating if the first argument is greater (> 0), equal (= 0) or less (< 0) than the second argument.
 
         // sort option groups asc and items desc
         var _customSort = function(a, b, g) {
