@@ -1,7 +1,19 @@
-This example show how two multiselect widgets can affect the selection of the other one.
+This example show how two multiselect widgets can affect the selection of the other one. 
 
-See a working demo [here](http://mind2soft.com/labs/jquery/multiselect/selectRestrictions.html) :
+The concept may be modified to control how elements are available upon selection. For example, it could be modified to let only `n` elements selected and disable all others with `var selectedCount = $("option:selected", this).length;` in the `multiselectChange` event callback. For example :
 
+    $('#multiselect').bind('multiselectChange', function(evt, ui) {
+       var selectedCount = $("option:selected", this).length;
+
+       $(this)
+          .find('option:not(:selected)').prop('disabled', selectedCount >= 2).end()
+          .multiselect('refresh');
+    });
+
+
+The following example illustrate two dependant multiselect that can limit the selection of the other based on their own selected values. **Note** that some modifications need to be made to support `OPTION` selection via an independant method; this example only support selections via user interactions using the widget.
+
+####See a working demo [here](http://mind2soft.com/labs/jquery/multiselect/selectRestrictions.html) :
 
     // this will elliminate use of unnecessary IF blokcs
     var dependantSelect = {
