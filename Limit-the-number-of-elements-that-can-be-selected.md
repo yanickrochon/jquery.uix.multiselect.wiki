@@ -38,8 +38,14 @@ The following example illustrate two dependant multiselect that can limit the se
                    //  2.    .optionCache._elements                        get the option element's list cache
                    //  3.       [$(this).data("element-index")]            get the current OPTION element's internal cache index
                    //  4.    .listElement                                  get the actual list element in the widget
-                   //  5.       [ui.selected ? "hide" : "show"]()          invoke "show" or "hide" depending if the dependant option is selected or not
-                   dependantElement.data("uix-multiselect").optionCache._elements[$(this).data("element-index")].listElement[ui.selected ? "hide" : "show"]();
+                   //
+                   //  5. wrap in a specific DIV if dependent item select, or unwrap from it if not
+                   var listElement = dependantElement.data("uix-multiselect").optionCache._elements[$(this).data("element-index")].listElement;
+                   if (ui.selected) {
+                      listElement.wrap($("<div></div>").addClass("restricted").hide());
+                   } else if (listElement.parent().is(".restricted")) {
+                      listElement.unwrap();
+                   }
                 } else {  // disable
                    $(this).attr("disabled", ui.selected);
                 }
