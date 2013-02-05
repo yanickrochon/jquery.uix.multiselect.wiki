@@ -79,12 +79,12 @@ Options
 * **splitRatio** *(float)* *(default: 0.55)* : % of the left list's width of the widget total width
 
         // initialize option
-        $(selector).multiselect({ collapsibleGroups: false });
+        $(selector).multiselect({ splitRatio: 0.5 });
 
         // get option value
-        var collapsibleGroups = $(selector).multiselect('option', 'collapsibleGroups');
+        var splitRatio = $(selector).multiselect('option', 'splitRatio');
         // set option after initialization (require refresh)
-        $(selector).multiselect('option', 'collapsibleGroups', false).multiselect('refresh');
+        $(selector).multiselect('option', 'splitRatio', 0.5).multiselect('refresh');
 
 * **sortable** *(boolean)* *(default: false)* : Set if the user can reorder the selected options and groups.
 
