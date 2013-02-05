@@ -68,8 +68,6 @@ Options
 * **moveEffectSpeed** *(string|int)* *(default: `null`)* : string (`slow`, `fast`) or number in millisecond (ignored if **moveEffect** is `show`)
 * **optionRenderer** *(function)* *(default: false)* : a function that will return the item element to be rendered in the list. The function will receive the `<OPTION>` element jQuery object and the option group name (if any) and should return a jQuery object of a DOM element.
 
-* **rtl** *(boolean)* *(default: `false`)* : tells if the selected items are unto the left *(false)* or the right *(true)*.
-
 * **searchField** *(boolean|string)* *(default: `"toggle"`)* : Define the behaviour of the search functionality. Set to `true` to force the field always visible, set to `false` to disable the search feature (any call to the `search` method will be ignored), or set `'toggle'` to toggle the search field on and off (any call to the `search` method should render the search field visible).
 
 * **searchHeader** *(string)* *(default: `"available"`)* : specify the list header that will receive the search field. For example, if you set the `availableListPosition` to `"bottom"`, the search field will toggle in the middle of the widget. Unless you specify `searchHeader` to `"selected"`, in which case the search field will be located at the top. You may also set `filterSelected` to `true` for even better results.
