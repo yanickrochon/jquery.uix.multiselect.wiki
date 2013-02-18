@@ -72,6 +72,8 @@ Options
 
 * **searchHeader** *(string)* *(default: `"available"`)* : specify the list header that will receive the search field. For example, if you set the `availableListPosition` to `"bottom"`, the search field will toggle in the middle of the widget. Unless you specify `searchHeader` to `"selected"`, in which case the search field will be located at the top. You may also set `filterSelected` to `true` for even better results.
 
+* **selectionMode** *(string)* *(default: `"click,d&d"`)* : How options can be selected separated by commas. Supported moded are: `"click"`, `"dblclick"` and `"d&d"`. Note, drag and drop support may be disabled by not providing `"d&d"` to this option.
+
 * **showDefaultGroupHeader** *(boolean)* *(default: false)* : if set to `true`, will show the default group for options that are not inside a `OPTGROUP` element.
 
 * **showEmptyGroups** *(boolean)* *(default: false)* : if set to `true`, empty groups will be displayed. Otherwise, all empty groups will be hidden.
