@@ -129,7 +129,7 @@ Methods
         // search for 'foo' but do not trigger events
         $(selector).multiselect('search', {text: 'foo', silent:true});
         // search for 'foo' but do not toggle input field if hidden
-        $(selector).multiselect('search', {text: 'foo', toggleHidden:false});
+        $(selector).multiselect('search', {text: 'foo', toggleInput:false});
 
 * **locale** *(argument: string)* : set the widget's locale. The expected value is the same as the one in the `locale` init option. (Note : each multiselect instance may have their own locale.)
 
