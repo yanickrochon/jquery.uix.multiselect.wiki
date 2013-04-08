@@ -1,5 +1,5 @@
 ###1. Buttons
-*(related issues: [#55](#55) )*
+*(related issues: [#55](https://github.com/yanickrochon/jquery.uix.multiselect/issues/55))*
 
 The buttons do no render correctly.
 
