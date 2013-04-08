@@ -5,3 +5,4 @@ Table of content
 
 * [[API Documentation]]
 * [[How to...]]
+* [[Troubleshooting]]
