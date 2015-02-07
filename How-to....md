@@ -1,4 +1,4 @@
-This is a collection of exemples on how to perform more advanced features with the widget.
+This is a collection of examples on how to perform more advanced features with the widget.
 
 * [[Programmatically de-select option values]]
 * [[Implementing Ajax search filtering]]
